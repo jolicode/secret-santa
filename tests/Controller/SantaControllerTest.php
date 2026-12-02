@@ -233,4 +233,36 @@ class SantaControllerTest extends BaseWebTestCase
         self::assertSame(200, $client->getResponse()->getStatusCode());
         self::assertStringContainsString('A user cannot exclude themselves.', $crawler->text());
     }
+
+    public function testExclusionsAndNotesOfUnselectedUsersAreDropped(): void
+    {
+        $client = static::createClient();
+
+        $config = new Config('slack', 'toto', null);
+        $config->setAvailableUsers([
+            'toto1' => new User('toto1', 'Toto 1', ['image' => '', 'nickname' => '', 'team' => null, 'restricted' => false]),
+            'toto2' => new User('toto2', 'Toto 2', ['image' => '', 'nickname' => '', 'team' => null, 'restricted' => false]),
+            'toto3' => new User('toto3', 'Toto 3', ['image' => '', 'nickname' => '', 'team' => null, 'restricted' => false]),
+        ]);
+        $config->setSelectedUsers(['toto1', 'toto2']);
+        $config->setExclusions(['toto1' => ['toto2', 'toto3'], 'toto3' => ['toto1']]);
+        $config->setNotes(['toto1' => 'Loves tea', 'toto3' => 'Not selected anymore']);
+
+        $this->prepareSession($client, [
+            'santa.slack.token' => new ApplicationToken('token', ['team' => 'team']),
+            'santa.slack.admin' => new User('toto1', 'Toto 1'),
+            'config' => $config,
+        ]);
+
+        $crawler = $client->request('GET', '/exclusions/slack');
+
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame([['exclusions[exclusions][toto1][]', 'toto2']], $crawler->filter('.exclusion-item input')->extract(['name', 'value']));
+
+        $crawler = $client->request('GET', '/message/slack');
+
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertSame(['message[notes][toto1]', 'message[notes][toto2]'], $crawler->filter('textarea[name^="message[notes]"]')->extract(['name']));
+        self::assertSame('Loves tea', $crawler->filter('textarea[name="message[notes][toto1]"]')->text());
+    }
 }

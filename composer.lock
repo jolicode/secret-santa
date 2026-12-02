@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2b1e8445dddb21297df713c35c6f9f9b",
+    "content-hash": "8497e1faf9687292dc4071a896ab17e7",
     "packages": [
         {
             "name": "adam-paterson/oauth2-slack",
@@ -10169,7 +10169,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.5"
+        "php": "^8.6"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"
