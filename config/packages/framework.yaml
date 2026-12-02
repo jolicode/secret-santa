@@ -12,7 +12,6 @@ framework:
         name: santaSession
         cookie_secure: auto
         cookie_samesite: lax
-        storage_factory_id: session.storage.factory.native
         # 3h long session (this value is looked up by Predis too)
         gc_maxlifetime: 10800 # 3H
 
@@ -33,7 +32,6 @@ when@test:
         test: true
         session:
             name: MOCKSESSID
-            storage_factory_id: test.session.storage.factory.mock_file
         http_client:
             mock_response_factory: JoliCode\SecretSanta\Tests\Fake\FakeChatApiDispatcher
 
@@ -49,7 +47,3 @@ when@test:
                 - '@JoliCode\SecretSanta\Tests\Fake\FakeSlackApi'
                 - '@JoliCode\SecretSanta\Tests\Fake\FakeDiscordApi'
                 - '@JoliCode\SecretSanta\Tests\Fake\FakeWebexApi'
-
-        test.session.storage.factory.mock_file:
-            alias: session.storage.factory.mock_file
-            public: true

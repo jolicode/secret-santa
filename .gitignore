@@ -41,3 +41,4 @@
 /assets/vendor/
 ###< symfony/asset-mapper ###
 /config/reference.php
+/config/schema.json

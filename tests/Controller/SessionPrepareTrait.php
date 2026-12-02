@@ -34,7 +34,7 @@ trait SessionPrepareTrait
     public function storeSession(array $attributes): string
     {
         /** @var MockFileSessionStorageFactory $sessionStorageFactory */
-        $sessionStorageFactory = self::$kernel->getContainer()->get('test.session.storage.factory.mock_file');
+        $sessionStorageFactory = static::getContainer()->get('session.storage.factory');
         /** @var MockFileSessionStorage $sessionStorage */
         $sessionStorage = $sessionStorageFactory->createStorage(null);
 

@@ -42,12 +42,8 @@ class ExclusionsType extends AbstractType
                     'expanded' => true,
                     'constraints' => [
                         new Callback(
-                            static function (array $exclusions, ExecutionContextInterface $context) {
-                                $userId = $context->getObject()->getName();
-                                if (\in_array($userId, $exclusions, true)) {
-                                    $context->buildViolation('A user cannot exclude themselves.')->addViolation();
-                                }
-                            }
+                            static fn (array $exclusions, ExecutionContextInterface $context) => !\in_array($context->getObject()->getName(), $exclusions, true),
+                            message: 'A user cannot exclude themselves.',
                         ),
                     ],
                     'error_bubbling' => true,
