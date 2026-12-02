@@ -19,7 +19,7 @@
         }
     },
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "adam-paterson/oauth2-slack": "^1.1.3",
         "bugsnag/bugsnag-symfony": "^2.0.0",
         "jane-php/jane-php": "^7.10.3",

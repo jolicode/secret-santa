@@ -205,9 +205,7 @@ class SantaController extends AbstractController
                 if (!\in_array($userIdentifier, $selectedUsers, true)) {
                     continue;
                 }
-                $exclusions[$userIdentifier] = array_filter($excludedUsers, static function ($excludedUserIdentifier) use ($selectedUsers) {
-                    return \in_array($excludedUserIdentifier, $selectedUsers, true);
-                });
+                $exclusions[$userIdentifier] = array_filter($excludedUsers, \in_array(?, $selectedUsers, true));
             }
             foreach ($selectedUsers as $user) {
                 $exclusions[$user] ??= [];
@@ -275,10 +273,7 @@ class SantaController extends AbstractController
         } else {
             // We remove notes from users that aren't selected anymore, and create empty ones for those who are
             // and don't have any yet.
-            $selectedUsersAsArray = $config->getSelectedUsers();
-            $notes = array_filter($config->getNotes(), static function ($userIdentifier) use ($selectedUsersAsArray) {
-                return \in_array($userIdentifier, $selectedUsersAsArray, true);
-            }, \ARRAY_FILTER_USE_KEY);
+            $notes = array_filter($config->getNotes(), \in_array(?, $config->getSelectedUsers(), true), \ARRAY_FILTER_USE_KEY);
             foreach ($config->getSelectedUsers() as $user) {
                 $notes[$user] ??= '';
             }
