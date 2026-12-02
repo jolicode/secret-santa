@@ -26,7 +26,6 @@
         "jolicode/slack-php-api": "^4.8.0",
         "nelmio/security-bundle": "^3.8.0",
         "php-http/client-common": "^2.7.3",
-        "phpspec/phpspec": "^8.3.1",
         "predis/predis": "^3.7",
         "symfony/asset": ">=8",
         "symfony/asset-mapper": "8.2.*",
