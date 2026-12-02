@@ -29,7 +29,7 @@
         "phpspec/phpspec": "^8.3.1",
         "predis/predis": "^3.7",
         "symfony/asset": ">=8",
-        "symfony/asset-mapper": "8.1.*",
+        "symfony/asset-mapper": "8.2.*",
         "symfony/console": ">=8.0.3",
         "symfony/flex": ">=2.10",
         "symfony/form": ">=8.0.3",
@@ -100,7 +100,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": true,
-            "require": "8.1.*"
+            "require": "8.2.*"
         }
     },
     "minimum-stability": "stable",

@@ -11,16 +11,22 @@
 #    resource: routing.controllers
 
 faq:
-    path:     /faq
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
-    defaults:
-        template: content/faq.html.twig
+    path: /faq
+    template: content/faq.html.twig
+
+privacy_policy:
+    path: /privacy-policy
+    methods: [GET]
+    template: content/privacy_policy.html.twig
 
 sitemap:
-    path:     /sitemap.xml
-    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
-    defaults:
-        template: content/sitemap.xml.twig
+    path: /sitemap.xml
+    template: content/sitemap.xml.twig
+
+terms:
+    path: /terms-of-service
+    methods: [GET]
+    template: content/terms.html.twig
 
 controllers:
     resource:

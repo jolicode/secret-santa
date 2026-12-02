@@ -209,4 +209,28 @@ class SantaControllerTest extends BaseWebTestCase
         self::assertSame(200, $client->getResponse()->getStatusCode(), 'The forged id is dropped, so the draw does not start.');
         self::assertStringContainsString('You have to select at least 2 users', $crawler->text());
     }
+
+    public function testExclusionsRejectSelfExclusion(): void
+    {
+        $client = static::createClient();
+
+        $config = new Config('slack', 'toto', null);
+        $config->setAvailableUsers([
+            'toto1' => new User('toto1', 'Toto 1', ['image' => '', 'nickname' => '', 'team' => null, 'restricted' => false]),
+            'toto2' => new User('toto2', 'Toto 2', ['image' => '', 'nickname' => '', 'team' => null, 'restricted' => false]),
+            'toto3' => new User('toto3', 'Toto 3', ['image' => '', 'nickname' => '', 'team' => null, 'restricted' => false]),
+        ]);
+        $config->setSelectedUsers(['toto1', 'toto2', 'toto3']);
+
+        $this->prepareSession($client, [
+            'santa.slack.token' => new ApplicationToken('token', ['team' => 'team']),
+            'santa.slack.admin' => new User('toto1', 'Toto 1'),
+            'config' => $config,
+        ]);
+
+        $crawler = $client->request('POST', '/exclusions/slack', ['exclusions' => ['exclusions' => ['toto1' => ['toto1']]]]);
+
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringContainsString('A user cannot exclude themselves.', $crawler->text());
+    }
 }

@@ -214,6 +214,7 @@ class SantaController extends AbstractController
             }
 
             $config->setExclusions($exclusions);
+            $this->saveConfig($request, $config);
 
             $builder = $formFactory->createBuilder(ExclusionsType::class, $config, [
                 'config' => $config,
@@ -294,10 +295,9 @@ class SantaController extends AbstractController
         $form = $builder->getForm();
 
         $form->handleRequest($request);
+        $this->saveConfig($request, $config);
 
         if ($form->isSubmitted()) {
-            $this->saveConfig($request, $config);
-
             if ($form->isValid()) {
                 return $this->redirectToRoute('validate', ['application' => $application->getCode()]);
             }
@@ -336,6 +336,7 @@ class SantaController extends AbstractController
 
             try {
                 $config->setShuffledUsers($this->rudolph->associateUsers($config));
+                $this->saveConfig($request, $config);
             } catch (RudolphException $e) {
                 $errors[] = $e->getMessage();
             }
@@ -442,6 +443,7 @@ class SantaController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
+            $this->saveConfig($request, $config);
             $notes = array_filter($config->getNotes());
 
             $candidates = array_filter($notes ? array_keys($notes) : $config->getSelectedUsers(), static function ($id) use ($application) {
@@ -543,6 +545,7 @@ class SantaController extends AbstractController
         $secretSanta = $this->getSecretSantaOrThrow404($request, $hash);
 
         $secretSanta->resetErrors();
+        $request->getSession()->set($this->getSecretSantaSessionKey($hash), $secretSanta);
 
         return $this->redirectToRoute('send_messages', ['hash' => $hash]);
     }
