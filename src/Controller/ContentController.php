@@ -55,6 +55,11 @@ class ContentController extends AbstractController
                 'image' => 'apparelmagic.png',
             ],
             [
+                'label' => 'ApprovalMax',
+                'link' => 'https://approvalmax.com',
+                'image' => 'approvalmax.png',
+            ],
+            [
                 'label' => 'Arbuckle Media',
                 'link' => 'https://arbuckle.media',
                 'image' => 'arbuckle-media.png',
