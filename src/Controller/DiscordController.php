@@ -46,6 +46,7 @@ class DiscordController extends AbstractController
             'clientId' => $this->discordClientId,
             'clientSecret' => $this->discordClientSecret,
             'redirectUri' => $this->router->generate('discord_authenticate', [], RouterInterface::ABSOLUTE_URL),
+            'timeout' => 10,
         ]);
 
         if ($request->query->has('error')) {
@@ -70,10 +71,10 @@ class DiscordController extends AbstractController
 
             return new RedirectResponse($authUrl);
         }
-        // Check given state against previously stored one to mitigate CSRF attack
-        if (empty($request->query->get('state')) || ($request->query->get('state') !== $session->get(DiscordApplication::SESSION_KEY_STATE))) {
-            $session->remove(DiscordApplication::SESSION_KEY_STATE);
+        // Check given state against previously stored one to mitigate CSRF attack, it can only be used once
+        $expectedState = $session->remove(DiscordApplication::SESSION_KEY_STATE);
 
+        if (!$request->query->get('state') || $request->query->get('state') !== $expectedState) {
             throw new AuthenticationException(DiscordApplication::APPLICATION_CODE, 'Your sign-in session has expired, or the link was opened in another browser.');
         }
 

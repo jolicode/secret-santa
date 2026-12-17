@@ -15,6 +15,7 @@ use JoliCode\SecretSanta\Model\Config;
 use JoliCode\SecretSanta\Model\SecretSanta;
 use JoliCode\SecretSanta\Model\User;
 use JoliCode\SecretSanta\Santa\Spoiler;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class SpoilerTest extends TestCase
@@ -116,6 +117,26 @@ class SpoilerTest extends TestCase
         $repartition = $this->SUT->decode($code);
 
         self::assertNull($repartition);
+    }
+
+    #[DataProvider('provideUnexpectedJson')]
+    public function testItRejectsUnexpectedJson(string $code): void
+    {
+        self::assertNull($this->SUT->decode($code));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideUnexpectedJson(): iterable
+    {
+        foreach (['5', '"name"', 'true', '[]', '[["a"],["b"]]', '[1,2]', '{"a":{"b":"c"}}'] as $json) {
+            yield "v1 {$json}" => ['v1@' . base64_encode($json)];
+            yield "v2 {$json}" => ['v2@' . base64_encode($json)];
+            yield "v3 {$json}" => ['v3@' . base64_encode((string) gzencode($json))];
+        }
+
+        yield 'v3 object' => ['v3@' . base64_encode((string) gzencode('{"a":"b"}'))];
     }
 
     public function testItRejectsADecompressionBomb(): void
