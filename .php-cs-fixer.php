@@ -31,6 +31,7 @@ $finder = PhpCsFixer\Finder::create()
 
 return new PhpCsFixer\Config()
     ->setRiskyAllowed(true)
+    ->setUnsupportedPhpVersionAllowed(true) // PHP-CS-Fixer does not officially support PHP 8.6 yet
     ->setRules([
         '@PHP8x5Migration' => true,
         '@PhpCsFixer' => true,
