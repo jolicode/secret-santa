@@ -93,13 +93,7 @@ class Spoiler
             return null;
         }
 
-        $jsonDecoded = json_decode($base64Decoded, true);
-
-        if (!$jsonDecoded) {
-            return null;
-        }
-
-        return $jsonDecoded;
+        return $this->decodeNames($base64Decoded);
     }
 
     /**
@@ -123,20 +117,36 @@ class Spoiler
             return null;
         }
 
-        $jsonDecoded = json_decode($gzDecoded, true);
+        $names = $this->decodeNames($gzDecoded);
 
-        if (!$jsonDecoded) {
+        if (null === $names || !array_is_list($names)) {
             return null;
         }
 
-        $count = \count($jsonDecoded);
+        $count = \count($names);
         $associations = [];
 
         for ($i = 0; $i < $count - 1; ++$i) {
-            $associations[$jsonDecoded[$i]] = $jsonDecoded[$i + 1];
+            $associations[$names[$i]] = $names[$i + 1];
         }
-        $associations[$jsonDecoded[$count - 1]] = $jsonDecoded[0];
+        $associations[$names[$count - 1]] = $names[0];
 
         return $associations;
+    }
+
+    /**
+     * The code is pasted on a public page, so its JSON can be anything: only accept names.
+     *
+     * @return non-empty-array<string>|null
+     */
+    private function decodeNames(string $json): ?array
+    {
+        $names = json_decode($json, true);
+
+        if (!\is_array($names) || [] === $names || !array_all($names, static fn (mixed $name) => \is_string($name))) {
+            return null;
+        }
+
+        return $names;
     }
 }
