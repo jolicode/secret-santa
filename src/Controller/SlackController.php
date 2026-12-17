@@ -46,6 +46,7 @@ class SlackController extends AbstractController
             'clientId' => $this->slackClientId,
             'clientSecret' => $this->slackClientSecret,
             'redirectUri' => $this->router->generate('slack_authenticate', [], RouterInterface::ABSOLUTE_URL),
+            'timeout' => 10,
         ]);
 
         if ($request->query->has('error')) {

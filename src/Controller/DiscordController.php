@@ -46,6 +46,7 @@ class DiscordController extends AbstractController
             'clientId' => $this->discordClientId,
             'clientSecret' => $this->discordClientSecret,
             'redirectUri' => $this->router->generate('discord_authenticate', [], RouterInterface::ABSOLUTE_URL),
+            'timeout' => 10,
         ]);
 
         if ($request->query->has('error')) {

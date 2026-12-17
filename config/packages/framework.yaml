@@ -24,6 +24,9 @@ framework:
         default_options:
             headers:
                 User-Agent: "secret-santa.team"
+            # A slow chat API must not hold a PHP worker: 10s without any data, 30s for the whole request
+            max_duration: 30
+            timeout: 10
             retry_failed:
                 enabled: true
 

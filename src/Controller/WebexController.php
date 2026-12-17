@@ -48,6 +48,7 @@ class WebexController extends AbstractController
             'clientId' => $this->webexClientId,
             'clientSecret' => $this->webexClientSecret,
             'redirectUri' => $this->router->generate('webex_authenticate', [], RouterInterface::ABSOLUTE_URL),
+            'timeout' => 10,
         ]);
 
         if ($request->query->has('error')) {
