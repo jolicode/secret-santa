@@ -79,10 +79,10 @@ class WebexController extends AbstractController
             return new RedirectResponse($authUrl);
         }
 
-        // Check given state against previously stored one to mitigate CSRF attack
-        if (!$request->query->get('state') || $request->query->get('state') !== $session->get(WebexApplication::SESSION_KEY_STATE)) {
-            $session->remove(WebexApplication::SESSION_KEY_STATE);
+        // Check given state against previously stored one to mitigate CSRF attack, it can only be used once
+        $expectedState = $session->remove(WebexApplication::SESSION_KEY_STATE);
 
+        if (!$request->query->get('state') || $request->query->get('state') !== $expectedState) {
             throw new AuthenticationException(WebexApplication::APPLICATION_CODE, 'Your sign-in session has expired, or the link was opened in another browser.');
         }
 
